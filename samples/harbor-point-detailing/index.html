@@ -1,0 +1,349 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Harbor Point Mobile Detailing | Book a Detail</title>
+<meta name="description" content="Harbor Point Mobile Detailing comes to your driveway. Pick a package and book online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Manrope:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --night: #0B1424; --navy: #111E35; --navy-2: #182A48; --card: #142440;
+    --text: #E7ECF5; --soft: #9FB0C9; --aqua: #3FD0C9; --aqua-hi: #74E6E0; --amber: #F2B544;
+    --line: rgba(159,176,201,.18); --ok: #4ADE80; --bad: #F87171;
+    --head: "Space Grotesk", "Segoe UI", sans-serif; --body: "Manrope", "Segoe UI", system-ui, sans-serif;
+    --wrap: 1120px; --gutter: clamp(16px, 4vw, 36px);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--night); color: var(--text); font: 400 16px/1.6 var(--body); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+  h1, h2, h3 { font-family: var(--head); margin: 0; line-height: 1.1; text-wrap: balance; }
+  .demo-bar { background: var(--amber); color: #1A1300; font-size: 13px; font-weight: 600; text-align: center; padding: 7px var(--gutter); }
+
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px; }
+  .logo { font: 700 20px/1 var(--head); text-decoration: none; letter-spacing: .02em; }
+  .logo span { color: var(--aqua); }
+  .top nav { display: flex; gap: 22px; align-items: center; }
+  .top nav a:not(.btn) { text-decoration: none; color: var(--soft); font-weight: 500; font-size: 15px; }
+  .top nav a:not(.btn):hover { color: var(--aqua-hi); }
+  @media (max-width: 720px) { .top nav a:not(.btn) { display: none; } }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 700 15px/1 var(--head);
+    padding: 15px 24px; border-radius: 999px; border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+  .btn-aqua { background: var(--aqua); color: #04201F; }
+  .btn-aqua:hover { background: var(--aqua-hi); }
+  .btn-out { background: transparent; color: var(--text); border-color: var(--line); }
+  .btn-out:hover { border-color: var(--aqua); color: var(--aqua-hi); }
+  .btn-small { padding: 10px 16px; font-size: 14px; }
+
+  /* Centered hero */
+  .hero { text-align: center; padding-block: clamp(56px, 10vw, 120px) clamp(48px, 7vw, 80px);
+    background: radial-gradient(60% 60% at 50% 0%, rgba(63,208,201,.18) 0%, rgba(63,208,201,0) 70%); }
+  .pill { display: inline-block; font-size: 13px; font-weight: 600; color: var(--aqua-hi); border: 1px solid rgba(63,208,201,.4); padding: 6px 14px; border-radius: 999px; }
+  .hero h1 { font-size: clamp(42px, 6.6vw, 80px); margin: 22px auto 0; max-width: 16ch; }
+  .hero h1 span { color: var(--aqua); }
+  .hero p { color: var(--soft); font-size: 19px; max-width: 54ch; margin: 22px auto 32px; }
+  .hero-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  .section { padding-block: clamp(56px, 8vw, 96px); }
+  .section-head { text-align: center; display: grid; gap: 10px; margin-bottom: 40px; }
+  .section-head h2 { font-size: clamp(30px, 4vw, 44px); }
+  .section-head p { margin: 0 auto; color: var(--soft); max-width: 56ch; }
+  .eyebrow { color: var(--aqua); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin: 0; }
+
+  /* Package cards */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px; display: grid; gap: 14px; align-content: start; }
+  .card.featured { border-color: var(--aqua); box-shadow: 0 0 0 1px var(--aqua), 0 24px 60px -30px rgba(63,208,201,.5); }
+  .card .tag { justify-self: start; font-size: 12px; font-weight: 700; background: var(--amber); color: #1A1300; padding: 4px 10px; border-radius: 999px; }
+  .card h3 { font-size: 24px; }
+  .card .price { font: 700 40px/1 var(--head); color: var(--aqua-hi); }
+  .card .price small { font: 500 14px var(--body); color: var(--soft); }
+  .card ul { margin: 0; padding-left: 18px; color: var(--soft); display: grid; gap: 6px; font-size: 15px; }
+  @media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
+
+  .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .feature { background: var(--navy); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .feature b { display: block; font-family: var(--head); font-size: 18px; margin-bottom: 6px; }
+  .feature span { color: var(--soft); font-size: 14.5px; }
+  @media (max-width: 860px) { .feature-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .feature-grid { grid-template-columns: 1fr; } }
+
+  /* Two-step booking */
+  .book { background: var(--navy); border-block: 1px solid var(--line); }
+  .booker { max-width: 720px; margin-inline: auto; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: clamp(20px, 4vw, 36px); }
+  .stepper { display: flex; gap: 8px; margin-bottom: 24px; }
+  .stepper div { flex: 1; height: 6px; border-radius: 3px; background: var(--navy-2); }
+  .stepper div.on { background: var(--aqua); }
+  .step-title { font-size: 22px; margin-bottom: 16px; }
+  form { display: grid; gap: 14px; }
+  .pkg-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 560px) { .pkg-row { grid-template-columns: 1fr; } }
+  .pkg { position: relative; }
+  .pkg input { position: absolute; opacity: 0; }
+  .pkg span { display: grid; gap: 2px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; background: var(--navy); }
+  .pkg span b { font-family: var(--head); }
+  .pkg span small { color: var(--soft); }
+  .pkg input:checked + span { border-color: var(--aqua); box-shadow: inset 0 0 0 1px var(--aqua); }
+  .pkg input:focus-visible + span { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .field { display: grid; gap: 6px; }
+  .field label { font-size: 14px; font-weight: 600; }
+  .field input, .field select, .field textarea { font: 400 15px/1.4 var(--body); color: var(--text); background: var(--night);
+    border: 1px solid var(--line); border-radius: 10px; padding: 12px; width: 100%; }
+  .field textarea { min-height: 84px; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--aqua); border-color: var(--aqua); }
+  .nav-row { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .hp { position: absolute; left: -9999px; }
+  .msg { margin: 0; font-size: 14px; font-weight: 600; }
+  .msg.bad { color: var(--bad); } .msg.ok { color: var(--ok); }
+  .review { background: var(--night); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 14.5px; color: var(--soft); }
+  .review b { color: var(--text); }
+
+  /* Saved bookings (owner panel) as cards */
+  .saved-tools { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 22px; }
+  .saved-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .saved-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; font-size: 14px; display: grid; gap: 4px; }
+  .saved-card h3 { font-size: 17px; }
+  .saved-card .meta { color: var(--soft); }
+  .badge { justify-self: start; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-top: 6px; }
+  .badge.sent { background: rgba(74,222,128,.15); color: var(--ok); } .badge.local { background: rgba(242,181,68,.15); color: var(--amber); }
+  .empty { text-align: center; color: var(--soft); }
+
+  footer { border-top: 1px solid var(--line); padding-block: 32px; color: var(--soft); font-size: 14px; }
+  .foot-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+  footer a { color: var(--aqua-hi); }
+</style>
+</head><body>
+
+<div class="demo-bar">Sample site built by Timothy Web Design and Care Plans. Harbor Point Mobile Detailing is a demo business. <a href="../../index.html#work" style="color:inherit">Back to Timothy Web Design</a></div>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="#top">Harbor Point <span>Detailing</span></a>
+    <nav aria-label="Main">
+      <a href="#packages">Packages</a>
+      <a href="#why">Why us</a>
+      <a class="btn btn-aqua btn-small" href="#book">Book now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill">Mobile detailing · We come to you</span>
+      <h1>Showroom clean, <span>in your driveway.</span></h1>
+      <p>Pick a package, choose a day, and we bring the water, power and products. You do not have to leave the house.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-aqua" href="#book">Book a detail</a>
+        <a class="btn btn-out" href="#packages">See packages</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="packages" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Packages</p>
+        <h2>Three ways to get it clean</h2>
+        <p>Prices are for a standard car. SUVs and trucks are confirmed when we reply.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><h3>Express Wash</h3><p class="price">$79 <small>per visit</small></p>
+          <ul><li>Hand wash and dry</li><li>Wheels and tires</li><li>Windows inside and out</li></ul></article>
+        <article class="card featured"><span class="tag">Most booked</span><h3>Full Detail</h3><p class="price">$189 <small>per visit</small></p>
+          <ul><li>Everything in Express</li><li>Interior vacuum and wipe-down</li><li>Seats and carpets shampooed</li><li>Spray wax</li></ul></article>
+        <article class="card"><h3>Paint Protection</h3><p class="price">$349 <small>per visit</small></p>
+          <ul><li>Everything in Full Detail</li><li>Clay bar and polish</li><li>Ceramic sealant</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why" style="padding-top:0">
+    <div class="wrap">
+      <div class="feature-grid">
+        <div class="feature"><b>We come to you</b><span>Home or office, with our own water and power.</span></div>
+        <div class="feature"><b>Fixed prices</b><span>The package price is the price you pay.</span></div>
+        <div class="feature"><b>Fast reply</b><span>We confirm every booking within one business day.</span></div>
+        <div class="feature"><b>Insured</b><span>Your vehicle is covered while we work on it.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section book" id="book">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Book</p>
+        <h2>Book your detail</h2>
+        <p>Two short steps. We confirm the time by phone or text.</p>
+      </div>
+      <div class="booker">
+        <div class="stepper" aria-hidden="true"><div class="on" id="bar1"></div><div id="bar2"></div></div>
+        <form id="bookForm" novalidate>
+          <div id="step1">
+            <h3 class="step-title">1. Package and vehicle</h3>
+            <div class="pkg-row" role="group" aria-label="Package">
+              <label class="pkg"><input type="radio" name="package" value="Express Wash ($79)"><span><b>Express Wash</b><small>$79</small></span></label>
+              <label class="pkg"><input type="radio" name="package" value="Full Detail ($189)" checked><span><b>Full Detail</b><small>$189</small></span></label>
+              <label class="pkg"><input type="radio" name="package" value="Paint Protection ($349)"><span><b>Paint Protection</b><small>$349</small></span></label>
+            </div>
+            <div class="row" style="margin-top:14px">
+              <div class="field"><label for="f-vehicle">Vehicle (year, make, model)</label><input id="f-vehicle" name="vehicle" placeholder="2019 Honda CR-V"></div>
+              <div class="field"><label for="f-size">Vehicle size</label>
+                <select id="f-size" name="size"><option>Car</option><option>SUV or crossover</option><option>Truck or van</option></select></div>
+            </div>
+            <div class="row" style="margin-top:14px">
+              <div class="field"><label for="f-date">Preferred date</label><input id="f-date" name="date" type="date"></div>
+              <div class="field"><label for="f-time">Preferred time</label>
+                <select id="f-time" name="time"><option>Morning (8 to 12)</option><option>Afternoon (12 to 4)</option><option>Late afternoon (4 to 7)</option></select></div>
+            </div>
+          </div>
+
+          <div id="step2" hidden>
+            <h3 class="step-title">2. Your details</h3>
+            <div class="row">
+              <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name"></div>
+              <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+            </div>
+            <div class="field" style="margin-top:14px"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+            <div class="field" style="margin-top:14px"><label for="f-address">Where should we come?</label><input id="f-address" name="address" autocomplete="street-address"></div>
+            <div class="field" style="margin-top:14px"><label for="f-notes">Anything we should know? (optional)</label><textarea id="f-notes" name="notes" placeholder="Pet hair, stains, gate code..."></textarea></div>
+            <div class="review" id="review" style="margin-top:14px"></div>
+          </div>
+
+          <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="_honey" tabindex="-1" autocomplete="off"></div>
+          <p class="msg" id="formMsg" role="status" aria-live="polite"></p>
+          <div class="nav-row">
+            <button class="btn btn-out" type="button" id="backBtn" hidden>Back</button>
+            <button class="btn btn-aqua" type="button" id="nextBtn">Next: your details</button>
+            <button class="btn btn-aqua" type="submit" id="submitBtn" hidden>Send booking request</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- OWNER PANEL: every booking sent from this browser is saved here, even if the email did not go through. -->
+  <section class="section" id="saved" aria-labelledby="savedTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Owner area</p>
+        <h2 id="savedTitle">Saved bookings</h2>
+        <p>Each booking is emailed to the business and also kept here in this browser. Download a CSV to keep a permanent copy.</p>
+      </div>
+      <div class="saved-tools">
+        <button class="btn btn-out btn-small" type="button" id="csvBtn">Download CSV</button>
+        <button class="btn btn-out btn-small" type="button" id="clearBtn">Clear saved bookings</button>
+      </div>
+      <div class="saved-list" id="savedList"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <p style="margin:0">&copy; <span id="yr">2026</span> Harbor Point Mobile Detailing (demo). Site by Timothy Web Design and Care Plans.</p>
+    <p style="margin:0"><a href="#book">Book now</a> · <a href="#saved">Saved bookings</a></p>
+  </div>
+</footer>
+
+<script>
+const SETTINGS = {
+  siteName: "Harbor Point Mobile Detailing (demo site)",
+  storageKey: "twd_site2_harbor_bookings"
+};
+
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const form = $("bookForm"), msg = $("formMsg");
+  $("yr").textContent = new Date().getFullYear();
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pad = (n) => String(n).padStart(2, "0");
+  const t = new Date(); t.setDate(t.getDate() + 1);
+  $("f-date").min = t.getFullYear() + "-" + pad(t.getMonth() + 1) + "-" + pad(t.getDate());
+
+  const load = () => { try { return JSON.parse(localStorage.getItem(SETTINGS.storageKey)) || []; } catch (e) { return []; } };
+  const save = (list) => { try { localStorage.setItem(SETTINGS.storageKey, JSON.stringify(list)); return true; } catch (e) { return false; } };
+  const COLS = [["when", "Received"], ["package", "Package"], ["vehicle", "Vehicle"], ["size", "Size"], ["date", "Date"], ["time", "Time"],
+                ["name", "Name"], ["phone", "Phone"], ["email", "Email"], ["address", "Address"], ["notes", "Notes"]];
+
+  function say(text, ok, focusEl) { msg.textContent = text; msg.className = "msg " + (ok ? "ok" : "bad"); if (focusEl) focusEl.focus(); }
+  const pkg = () => form.querySelector('input[name="package"]:checked').value;
+
+  function goStep(n) {
+    $("step1").hidden = n !== 1; $("step2").hidden = n !== 2;
+    $("bar2").className = n === 2 ? "on" : "";
+    $("backBtn").hidden = n !== 2; $("nextBtn").hidden = n !== 1; $("submitBtn").hidden = n !== 2;
+    msg.textContent = "";
+    if (n === 2) {
+      $("review").innerHTML = "<b>" + esc(pkg()) + "</b><br>" + esc($("f-vehicle").value.trim() || "Vehicle not given") +
+        " (" + esc($("f-size").value) + ")<br>" + esc($("f-date").value) + ", " + esc($("f-time").value);
+      $("f-name").focus();
+    }
+  }
+  $("nextBtn").addEventListener("click", () => {
+    if (!$("f-date").value) return say("Choose a preferred date.", false, $("f-date"));
+    if ($("f-date").value < $("f-date").min) return say("Choose a date from tomorrow onward.", false, $("f-date"));
+    goStep(2);
+  });
+  $("backBtn").addEventListener("click", () => goStep(1));
+
+  function renderSaved() {
+    const list = load(), el = $("savedList");
+    if (!list.length) { el.innerHTML = '<p class="empty">No saved bookings in this browser yet.</p>'; return; }
+    el.innerHTML = list.slice().reverse().map((r) =>
+      '<article class="saved-card"><h3>' + esc(r.name) + " · " + esc(r.package) + '</h3>' +
+      '<span class="meta">' + esc(r.date) + ", " + esc(r.time) + '</span>' +
+      '<span>' + esc(r.vehicle) + " (" + esc(r.size) + ')</span>' +
+      '<span>' + esc(r.phone) + " · " + esc(r.email) + '</span>' +
+      '<span>' + esc(r.address) + '</span>' +
+      (r.notes ? '<span class="meta">' + esc(r.notes) + '</span>' : "") +
+      '<span class="meta">Received ' + esc(r.when) + '</span>' +
+      '<span class="badge ' + (r.emailed ? "sent" : "local") + '">' + (r.emailed ? "Emailed" : "Saved only") + "</span></article>").join("");
+  }
+
+  $("csvBtn").addEventListener("click", () => {
+    const list = load();
+    if (!list.length) { alert("There are no saved bookings to download."); return; }
+    const q = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+    const rows = [COLS.map((c) => q(c[1])).concat(q("Emailed")).join(",")]
+      .concat(list.map((r) => COLS.map((c) => q(r[c[0]])).concat(q(r.emailed ? "yes" : "no")).join(",")));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([rows.join("\r\n")], { type: "text/csv" }));
+    a.download = "harbor-point-bookings.csv"; document.body.appendChild(a); a.click(); a.remove();
+  });
+  $("clearBtn").addEventListener("click", () => {
+    if (confirm("Delete every saved booking from this browser? Download a CSV first if you want a copy.")) { localStorage.removeItem(SETTINGS.storageKey); renderSaved(); }
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if ($("step2").hidden) return;
+    const name = $("f-name"), phone = $("f-phone"), email = $("f-email"), addr = $("f-address"), btn = $("submitBtn");
+    if (!name.value.trim()) return say("Enter your full name.", false, name);
+    if (phone.value.replace(/\D/g, "").length < 10) return say("Enter a phone number with area code.", false, phone);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) return say("Enter a valid email address.", false, email);
+    if (!addr.value.trim()) return say("Tell us where to come.", false, addr);
+    if ($("f-hp").value) return say("Thank you. Your booking request was sent.", true);
+
+    const rec = {
+      when: new Date().toLocaleString(), package: pkg(), vehicle: $("f-vehicle").value.trim(), size: $("f-size").value,
+      date: $("f-date").value, time: $("f-time").value, name: name.value.trim(), phone: phone.value.trim(),
+      email: email.value.trim(), address: addr.value.trim(), notes: $("f-notes").value.trim(), emailed: false
+    };
+    const list = load(); list.push(rec); const stored = save(list); renderSaved();
+
+    form.reset(); goStep(1);
+    say("This is a sample site, so nothing was sent. On a live site, the owner would get this booking by email.", true);
+  });
+
+  renderSaved();
+})();
+</script>
+</body></html>

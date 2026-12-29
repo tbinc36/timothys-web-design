@@ -1,0 +1,316 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ridgeline Roofing | Free Roof Estimates</title>
+<meta name="description" content="Ridgeline Roofing repairs and replaces roofs for homeowners. Request a free estimate online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --paper: #F7F4EE; --card: #FFFFFF; --ink: #1F2A2E; --ink-soft: #5B676B;
+    --slate: #2F4A52; --slate-2: #3E5F68; --rust: #C2572B; --rust-hi: #DA6F42;
+    --line: #DED7CA; --ok: #2E7D4F; --bad: #B3261E;
+    --serif: "Fraunces", Georgia, serif; --sans: "Inter", "Segoe UI", system-ui, sans-serif;
+    --wrap: 1180px; --gutter: clamp(16px, 4vw, 40px);
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--sans); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--rust-hi); outline-offset: 2px; }
+  .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+  h1, h2, h3 { font-family: var(--serif); margin: 0; line-height: 1.1; text-wrap: balance; }
+  .demo-bar { background: var(--ink); color: #E9E4DA; font-size: 13px; text-align: center; padding: 8px var(--gutter); }
+
+  .top { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 14px; }
+  .logo { font: 700 22px/1 var(--serif); text-decoration: none; color: var(--slate); display: flex; align-items: center; gap: 10px; }
+  .logo svg { width: 34px; height: 34px; }
+  .top nav { display: flex; gap: 24px; align-items: center; }
+  .top nav a:not(.btn) { text-decoration: none; color: var(--ink-soft); font-weight: 500; font-size: 15px; }
+  .top nav a:not(.btn):hover { color: var(--rust); }
+  @media (max-width: 760px) { .top nav a:not(.btn) { display: none; } }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 15px/1 var(--sans);
+    padding: 15px 22px; border-radius: 8px; border: 2px solid transparent; text-decoration: none; cursor: pointer; }
+  .btn-rust { background: var(--rust); color: #fff; }
+  .btn-rust:hover { background: var(--rust-hi); }
+  .btn-ghost { background: transparent; border-color: var(--slate); color: var(--slate); }
+  .btn-ghost:hover { background: var(--slate); color: #fff; }
+  .btn-small { padding: 10px 14px; font-size: 14px; }
+
+  /* Split hero: copy left, form right */
+  .split { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 110px); }
+  .split-copy { background: linear-gradient(160deg, var(--slate) 0%, #1E333A 100%); color: #F1EEE7;
+    padding: clamp(40px, 7vw, 96px) clamp(24px, 5vw, 72px); display: grid; align-content: center; gap: 22px; }
+  .kicker { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #F3B08F; margin: 0; }
+  .split-copy h1 { font-size: clamp(40px, 5.4vw, 66px); }
+  .split-copy h1 em { color: #F3B08F; font-style: italic; }
+  .split-copy p { margin: 0; color: #CFD8D9; font-size: 18px; max-width: 46ch; }
+  .checks { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 10px; }
+  .checks li { display: flex; gap: 10px; align-items: baseline; color: #E6E9E6; }
+  .checks li::before { content: "✓"; color: #F3B08F; font-weight: 700; }
+  .split-form { padding: clamp(32px, 5vw, 64px) clamp(20px, 4vw, 56px); display: grid; align-content: center; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; min-height: 0; } }
+
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: clamp(20px, 3vw, 32px); box-shadow: 0 20px 50px -30px rgba(31,42,46,.35); }
+  .panel h2 { font-size: 28px; }
+  .panel > p { margin: 8px 0 20px; color: var(--ink-soft); }
+  form { display: grid; gap: 14px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .field { display: grid; gap: 6px; }
+  .field label { font-size: 14px; font-weight: 600; }
+  .field input, .field select, .field textarea { font: 400 15px/1.4 var(--sans); color: var(--ink); background: #FCFBF8;
+    border: 1px solid #C9C1B2; border-radius: 8px; padding: 12px; width: 100%; }
+  .field textarea { min-height: 90px; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--rust); border-color: var(--rust); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip input { position: absolute; opacity: 0; }
+  .chip span { display: inline-block; padding: 9px 14px; border: 1px solid #C9C1B2; border-radius: 999px; font-size: 14px; cursor: pointer; background: #FCFBF8; }
+  .chip input:checked + span { background: var(--slate); border-color: var(--slate); color: #fff; }
+  .chip input:focus-visible + span { outline: 3px solid var(--rust-hi); outline-offset: 2px; }
+  .hp { position: absolute; left: -9999px; }
+  .msg { margin: 0; font-size: 14px; font-weight: 600; }
+  .msg.bad { color: var(--bad); } .msg.ok { color: var(--ok); }
+  .small { font-size: 13px; color: var(--ink-soft); margin: 0; }
+
+  .section { padding-block: clamp(56px, 8vw, 100px); }
+  .section-head { display: grid; gap: 12px; margin-bottom: 36px; max-width: 62ch; }
+  .section-head h2 { font-size: clamp(32px, 4vw, 46px); }
+  .section-head p { margin: 0; color: var(--ink-soft); font-size: 17px; }
+
+  /* Services as a horizontal list with numbers */
+  .services { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .service { display: grid; grid-template-columns: 80px 1fr 1.4fr; gap: 24px; padding: 26px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .service .n { font: 700 34px/1 var(--serif); color: var(--rust); }
+  .service h3 { font-size: 26px; }
+  .service p { margin: 0; color: var(--ink-soft); }
+  @media (max-width: 760px) { .service { grid-template-columns: 1fr; gap: 6px; } }
+
+  .band { background: var(--slate); color: #F1EEE7; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-block: 40px; text-align: center; }
+  .stats b { display: block; font: 700 40px/1 var(--serif); color: #F3B08F; }
+  .stats span { font-size: 15px; color: #CFD8D9; }
+  @media (max-width: 640px) { .stats { grid-template-columns: 1fr; } }
+
+  .timeline { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: s; }
+  .timeline li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 8px; }
+  .timeline li::before { counter-increment: s; content: "Step " counter(s); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--rust); }
+  .timeline h3 { font-size: 21px; }
+  .timeline p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+  @media (max-width: 900px) { .timeline { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .timeline { grid-template-columns: 1fr; } }
+
+  /* Saved requests (owner panel) */
+  .saved { background: #EFEAE0; border-top: 1px solid var(--line); }
+  .saved-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #F7F4EE; font-weight: 600; white-space: nowrap; }
+  td .tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .tag.sent { background: #DCEFE3; color: var(--ok); } .tag.local { background: #F8E3D8; color: var(--rust); }
+  .empty { padding: 20px; color: var(--ink-soft); margin: 0; }
+
+  footer { background: var(--ink); color: #C9CFCF; padding-block: 36px; font-size: 14px; }
+  .foot-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  footer a { color: #F3B08F; }
+</style>
+</head><body>
+
+<div class="demo-bar">Sample site built by Timothy Web Design and Care Plans. Ridgeline Roofing is a demo business. <a href="../../index.html#work" style="color:inherit">Back to Timothy Web Design</a></div>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="#top" aria-label="Ridgeline Roofing home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 22 20 8l16 14" fill="none" stroke="#C2572B" stroke-width="4" stroke-linejoin="round"/><path d="M10 20v14h20V20" fill="none" stroke="#2F4A52" stroke-width="4"/></svg>
+      Ridgeline Roofing
+    </a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a class="btn btn-rust btn-small" href="#estimate">Free estimate</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="split">
+    <div class="split-copy">
+      <p class="kicker">Roof repair · Replacement · Storm damage</p>
+      <h1>A roof you can stop <em>worrying about.</em></h1>
+      <p>Tell us what is going on with your roof. We inspect it, explain what we find in plain language, and give you a written price before any work starts.</p>
+      <ul class="checks">
+        <li>Free on-site inspection and written estimate</li>
+        <li>Photos of every problem we find</li>
+        <li>Clean-up included on every job</li>
+      </ul>
+    </div>
+    <div class="split-form" id="estimate">
+      <div class="panel">
+        <h2>Request a free estimate</h2>
+        <p>Takes about a minute. We reply within one business day.</p>
+        <form id="leadForm" novalidate>
+          <div class="field">
+            <span style="font-size:14px;font-weight:600">What do you need?</span>
+            <div class="chips" role="group" aria-label="Service needed">
+              <label class="chip"><input type="radio" name="service" value="Leak or repair" checked><span>Leak or repair</span></label>
+              <label class="chip"><input type="radio" name="service" value="Full replacement"><span>Full replacement</span></label>
+              <label class="chip"><input type="radio" name="service" value="Storm damage"><span>Storm damage</span></label>
+              <label class="chip"><input type="radio" name="service" value="Inspection only"><span>Inspection only</span></label>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="f-when">Best time to reach you</label>
+              <select id="f-when" name="best_time"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select></div>
+          </div>
+          <div class="field"><label for="f-address">Property address</label><input id="f-address" name="address" autocomplete="street-address"></div>
+          <div class="field"><label for="f-notes">What is happening with the roof? (optional)</label><textarea id="f-notes" name="notes"></textarea></div>
+          <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="_honey" tabindex="-1" autocomplete="off"></div>
+          <p class="msg" id="formMsg" role="status" aria-live="polite"></p>
+          <button class="btn btn-rust" type="submit" id="submitBtn">Send my request</button>
+          <p class="small">Your details go only to Ridgeline Roofing and are used only to reply to this request.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="At a glance">
+    <div class="wrap stats">
+      <div><b>1 day</b><span>Reply to every estimate request</span></div>
+      <div><b>Written</b><span>Price agreed before work starts</span></div>
+      <div><b>Photos</b><span>Of every issue we find</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" style="color:var(--rust)">Services</p>
+        <h2>What we work on</h2>
+        <p>Most calls fall into one of these four. If yours does not, send the form anyway and describe it.</p>
+      </div>
+      <div class="services">
+        <div class="service"><span class="n">01</span><h3>Leak repair</h3><p>We trace the leak to its source, not just the stain on the ceiling, and fix flashing, shingles or vents as needed.</p></div>
+        <div class="service"><span class="n">02</span><h3>Full replacement</h3><p>Tear-off, new underlayment and shingles, with a written scope that lists every material and the warranty.</p></div>
+        <div class="service"><span class="n">03</span><h3>Storm damage</h3><p>Inspection after wind or hail, with dated photos you can share with your insurance company.</p></div>
+        <div class="service"><span class="n">04</span><h3>Inspections</h3><p>For buyers, sellers and anyone who wants to know how many good years the roof has left.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" style="color:var(--rust)">How it works</p>
+        <h2>Four steps, no surprises</h2>
+      </div>
+      <ol class="timeline">
+        <li><h3>Send the form</h3><p>Tell us what you need and how to reach you.</p></li>
+        <li><h3>We call you</h3><p>Within one business day, to set a visit time.</p></li>
+        <li><h3>Inspection</h3><p>We check the roof and send photos and a written estimate.</p></li>
+        <li><h3>The work</h3><p>Scheduled on a date you choose, then cleaned up.</p></li>
+      </ol>
+      <p style="margin-top:32px"><a class="btn btn-ghost" href="#estimate">Request a free estimate</a></p>
+    </div>
+  </section>
+
+  <!-- OWNER PANEL: every request sent from this browser is saved here, even if the email did not go through. -->
+  <section class="saved section" id="saved" aria-labelledby="savedTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker" style="color:var(--rust)">Owner area</p>
+        <h2 id="savedTitle">Saved requests</h2>
+        <p>Each request is emailed to the business and also kept here in this browser. Download a CSV to keep a permanent copy.</p>
+      </div>
+      <div class="saved-tools">
+        <button class="btn btn-ghost btn-small" type="button" id="csvBtn">Download CSV</button>
+        <button class="btn btn-ghost btn-small" type="button" id="clearBtn">Clear saved requests</button>
+      </div>
+      <div class="table-wrap" id="savedWrap"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <p style="margin:0">&copy; <span id="yr">2026</span> Ridgeline Roofing (demo). Site by Timothy Web Design and Care Plans.</p>
+    <p style="margin:0"><a href="#estimate">Free estimate</a> · <a href="#saved">Saved requests</a></p>
+  </div>
+</footer>
+
+<script>
+const SETTINGS = {
+  siteName: "Ridgeline Roofing (demo site)",
+  storageKey: "twd_site1_ridgeline_requests"
+};
+
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const form = $("leadForm"), msg = $("formMsg"), btn = $("submitBtn");
+  $("yr").textContent = new Date().getFullYear();
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const load = () => { try { return JSON.parse(localStorage.getItem(SETTINGS.storageKey)) || []; } catch (e) { return []; } };
+  const save = (list) => { try { localStorage.setItem(SETTINGS.storageKey, JSON.stringify(list)); return true; } catch (e) { return false; } };
+  const COLS = [["when", "Received"], ["service", "Service"], ["name", "Name"], ["phone", "Phone"], ["email", "Email"], ["best_time", "Best time"], ["address", "Address"], ["notes", "Notes"]];
+
+  function renderSaved() {
+    const list = load(), wrap = $("savedWrap");
+    if (!list.length) { wrap.innerHTML = '<p class="empty">No saved requests in this browser yet.</p>'; return; }
+    let h = "<table><thead><tr>" + COLS.map((c) => "<th>" + c[1] + "</th>").join("") + "<th>Email status</th></tr></thead><tbody>";
+    list.slice().reverse().forEach((r) => {
+      h += "<tr>" + COLS.map((c) => "<td>" + esc(r[c[0]]) + "</td>").join("") +
+        '<td><span class="tag ' + (r.emailed ? "sent" : "local") + '">' + (r.emailed ? "Emailed" : "Saved only") + "</span></td></tr>";
+    });
+    wrap.innerHTML = h + "</tbody></table>";
+  }
+
+  $("csvBtn").addEventListener("click", () => {
+    const list = load();
+    if (!list.length) { alert("There are no saved requests to download."); return; }
+    const q = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+    const rows = [COLS.map((c) => q(c[1])).concat(q("Emailed")).join(",")]
+      .concat(list.map((r) => COLS.map((c) => q(r[c[0]])).concat(q(r.emailed ? "yes" : "no")).join(",")));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([rows.join("\r\n")], { type: "text/csv" }));
+    a.download = "ridgeline-requests.csv"; document.body.appendChild(a); a.click(); a.remove();
+  });
+  $("clearBtn").addEventListener("click", () => {
+    if (confirm("Delete every saved request from this browser? Download a CSV first if you want a copy.")) { localStorage.removeItem(SETTINGS.storageKey); renderSaved(); }
+  });
+
+  function say(text, ok, focusEl) { msg.textContent = text; msg.className = "msg " + (ok ? "ok" : "bad"); if (focusEl) focusEl.focus(); }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = $("f-name"), phone = $("f-phone"), email = $("f-email");
+    if (!name.value.trim()) return say("Enter your full name.", false, name);
+    if (phone.value.replace(/\D/g, "").length < 10) return say("Enter a phone number with area code.", false, phone);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) return say("Enter a valid email address.", false, email);
+    if ($("f-hp").value) return say("Thank you. Your request was sent.", true);
+
+    const rec = {
+      when: new Date().toLocaleString(),
+      service: form.querySelector('input[name="service"]:checked').value,
+      name: name.value.trim(), phone: phone.value.trim(), email: email.value.trim(),
+      best_time: $("f-when").value, address: $("f-address").value.trim(), notes: $("f-notes").value.trim(),
+      emailed: false
+    };
+    const list = load(); list.push(rec); const stored = save(list); renderSaved();
+
+    form.reset();
+    say("This is a sample site, so nothing was sent. On a live site, the owner would get this request by email.", true);
+  });
+
+  renderSaved();
+})();
+</script>
+</body></html>
