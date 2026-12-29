@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>All Things Automotive Repair demo site</title>
+<meta name="robots" content="noindex, nofollow">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&amp;family=Barlow:wght@400;500;600;700&amp;display=swap">
+<style>
+:root{color-scheme:dark;--g:#1a1418;--g2:#100c0f;--card:#282226;--c:#e0302f;--cp:#be2828;--mh:#F6DFA2;--m:#D9B05A;--ml:#9A7430;--p:#f8f3ea;--p2:#f2e6cd;--ink:#0e0b0d;--txt:#fbf8f2;--soft:#b8b4b1;--isoft:#5e5a58;--lab:#795a25;--labd:#D9B05A;--glow:#e0302f;
+--display:"Barlow Condensed",Georgia,serif;--caps:"Barlow Condensed",Georgia,serif;--body:"Barlow",system-ui,sans-serif;--hs:1.04;--hw:700;--iw:600}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--g);color:var(--txt);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid var(--mh);outline-offset:3px;border-radius:3px}
+.paper :focus-visible,.card :focus-visible{outline-color:var(--cp)}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+h1,h2,h3{font-family:var(--display);font-weight:var(--hw);text-wrap:balance;margin:0;letter-spacing:-.005em}
+h2{font-size:calc(var(--hs)*clamp(35px,4.6vw,54px));line-height:1.08}
+h1,h2,h3,b,.pr,.big{font-optical-sizing:none}
+em{font-style:italic;font-weight:var(--iw)}
+.lede{font-size:18px;max-width:58ch;margin:18px 0 0}
+.tag{margin:0;background:var(--g2);color:var(--soft);font-size:13px;line-height:1.4;text-align:center;padding:7px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:2px;border:1px solid transparent;font:600 17px/1.2 var(--body);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.gold{color:var(--g2);background:linear-gradient(180deg,var(--mh),var(--m) 60%,color-mix(in srgb,var(--m) 78%,var(--ml)));box-shadow:0 1px 0 #ffffff80 inset,0 12px 28px -14px var(--m)}
+.gold:hover{transform:translateY(-1px)}.line{color:var(--mh);border-color:color-mix(in srgb,var(--m) 55%,transparent)}.line:hover{border-color:var(--mh)}
+.full{width:100%}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--g) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--m) 30%,transparent)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:9px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--mh);min-height:44px}.brand svg{width:44px;height:44px;flex:none}
+.brand b{font:700 19px/1.1 var(--display)}
+nav{display:flex;align-items:center;gap:26px}nav a:not(.btn){text-decoration:none;color:var(--soft);padding:10px 0}nav a:not(.btn):hover{color:var(--mh)}nav .btn{min-height:44px;padding:8px 18px;font-size:16px}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid color-mix(in srgb,var(--m) 30%,transparent);background:radial-gradient(56% 74% at 78% 44%,color-mix(in srgb,var(--glow) 52%,transparent),transparent 72%),radial-gradient(48% 60% at 6% 100%,color-mix(in srgb,var(--m) 16%,transparent),transparent 70%),linear-gradient(180deg,color-mix(in srgb,var(--g) 88%,var(--glow)),var(--g))}
+.hg{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:clamp(28px,5vw,68px);padding-block:clamp(44px,6.5vw,88px)}
+h1{font-size:calc(var(--hs)*clamp(44px,6.3vw,80px));line-height:1.01;color:#fff}
+h1 em{display:block;padding:.04em .08em .1em 0;background:linear-gradient(100deg,var(--m),var(--mh) 35%,var(--m) 55%,var(--mh) 78%,var(--m));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gild 2.4s cubic-bezier(.2,.7,.2,1) .3s both}
+@keyframes gild{from{background-position:100% 0}to{background-position:0 0}}
+.hero .lede{color:var(--soft);font-size:19px}.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.note{display:flex;align-items:center;gap:10px;margin:24px 0 0;font-size:15px;color:var(--soft)}.note::before{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--m);flex:none}
+.mw{position:relative;justify-self:center;width:min(100%,460px)}
+.mw::before{content:"";position:absolute;inset:-15%;border-radius:50%;filter:blur(6px);animation:turn 60s linear infinite;background:conic-gradient(transparent 0 2%,color-mix(in srgb,var(--mh) 26%,transparent) 6%,transparent 12% 33%,color-mix(in srgb,var(--mh) 22%,transparent) 39%,transparent 46% 66%,color-mix(in srgb,var(--mh) 26%,transparent) 73%,transparent 80%)}
+.medal{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 26px 34px #0009)}
+.ring{font-family:var(--caps);font-weight:700;letter-spacing:.07em;fill:var(--mh)}
+.sp{position:absolute;width:20px;height:20px;background:var(--mh);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:tw 3.6s ease-in-out infinite}.sp.a{top:5%;right:9%}.sp.b{top:31%;right:-3%;width:12px;height:12px;animation-delay:1.2s}.sp.d{bottom:10%;left:4%;width:14px;height:14px;animation-delay:2.1s}
+@keyframes turn{to{transform:rotate(1turn)}}@keyframes tw{50%{opacity:.25;transform:scale(.6)}}
+.band{background:var(--g2)}.bg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.bg div{padding:24px 20px;border-left:1px solid color-mix(in srgb,var(--m) 28%,transparent)}.bg div:first-child{border:0;padding-left:0}
+.bg b{display:block;font:700 21px/1.2 var(--display);color:var(--mh)}.bg span{font-size:15px;line-height:1.45;color:var(--soft);display:block;margin-top:4px}
+.paper{background:var(--p);color:var(--ink);color-scheme:light}.paper,.dark,.book{padding-block:clamp(56px,7.5vw,96px)}.paper .lede{color:var(--isoft)}
+.secs{columns:2;column-gap:clamp(28px,5vw,64px);margin-top:36px}.sec{break-inside:avoid;padding-bottom:30px}.sec h3{font-size:calc(var(--hs)*29px);line-height:1.15;color:var(--cp);padding-bottom:9px;border-bottom:2px solid var(--cp)}
+ul,ol{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:9px 0;border:0;border-bottom:1px solid color-mix(in srgb,var(--lab) 32%,transparent);background:none;color:inherit;font:inherit;text-align:left}
+.nm{flex:1}.nm b{display:block;font-weight:600;line-height:1.35}.nm small{display:block;font-size:14px;line-height:1.4;color:var(--isoft)}
+.pr{flex:none;font:700 21px/1 var(--display);font-variant-numeric:lining-nums tabular-nums}.pr.q{font:500 14px/1.3 var(--body);color:var(--isoft)}
+.pick{cursor:pointer}.pick:hover{background:linear-gradient(90deg,transparent,var(--p2))}
+.pl{flex:none;width:30px;height:30px;border:1.5px solid var(--cp);border-radius:50%;color:var(--cp);background:linear-gradient(currentColor 0 0) center/12px 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 12px no-repeat;transition:background-color .15s,transform .2s}
+[aria-pressed=true]{background:var(--p2)!important;box-shadow:-10px 0 0 var(--p2),10px 0 0 var(--p2)}[aria-pressed=true] .pl{background-color:var(--cp);color:var(--p);transform:rotate(45deg)}
+.tot{position:sticky;bottom:12px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:6px;padding:12px 14px 12px 22px;background:var(--g);color:var(--txt);border:1px solid var(--m);border-radius:2px;box-shadow:0 18px 40px -20px #000a}.tot .btn{white-space:nowrap}.tot span{flex:1 1 130px;font:600 21px/1.2 var(--display);color:var(--mh)}
+.clr{min-height:44px;padding:0 8px;border:0;background:none;color:var(--soft);font:500 16px var(--body);text-decoration:underline;cursor:pointer}
+.panel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 48px;margin-top:clamp(44px,6vw,72px);padding:clamp(24px,4vw,46px);background:var(--p2);border:1px solid color-mix(in srgb,var(--lab) 40%,transparent)}.panel h2{font-size:calc(var(--hs)*clamp(32px,3.6vw,42px))}.panel p{color:var(--isoft);margin:10px 0 0}
+dl{margin:0}dl>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--lab) 36%,transparent)}dl>div:last-child{border:0}dt{font:700 20px/1.3 var(--display);color:var(--lab)}dd{margin:0;overflow-wrap:break-word}dd a{display:inline-block;padding:4px 0;font-weight:600;color:var(--cp)}
+.hr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;padding:2px 0}.hr>:first-child{font-weight:600}
+.own{display:inline-block;font:italic 500 14px/1.35 var(--body);color:var(--cp);border:1px dashed currentColor;border-radius:2px;padding:2px 8px}
+.dark{background:radial-gradient(50% 80% at 100% 0,color-mix(in srgb,var(--glow) 26%,transparent),transparent 70%),var(--g)}.dark h2,.book h2{color:#fff}.dark h2 em,.book h2 em{color:var(--mh)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}.steps li{padding:24px 20px 26px;background:var(--card);border:1px solid color-mix(in srgb,var(--m) 34%,transparent)}.steps span{display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--m);border-radius:50%;font:700 18px/1 var(--display);color:var(--mh)}.steps h3{margin-top:18px;font-size:calc(var(--hs)*25px);line-height:1.15;color:#fff}.steps p{margin:8px 0 0;color:var(--soft)}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,64px);margin-top:32px}.qa{padding:22px 0;border-top:1px solid color-mix(in srgb,var(--lab) 45%,transparent)}.qa h3{font-size:calc(var(--hs)*24px);line-height:1.2}.qa p{margin:8px 0 0;color:var(--isoft);max-width:56ch}
+.book{background:radial-gradient(46% 60% at 96% 4%,color-mix(in srgb,var(--glow) 48%,transparent),transparent 72%),linear-gradient(180deg,var(--g2),var(--g))}
+.kg{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(32px,5vw,64px);align-items:start}.side .lede{color:var(--soft)}
+.big{display:inline-block;margin-top:18px;padding:6px 0;font:700 34px/1.2 var(--display);font-variant-numeric:lining-nums;color:var(--mh);text-decoration-thickness:1px;text-underline-offset:6px}.side>small{display:block;color:var(--soft);font-size:15px}
+fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:600}
+.own2{margin-top:34px;padding:22px;border:1px dashed color-mix(in srgb,var(--m) 65%,transparent)}.own2 legend{padding:0 8px;margin-left:-8px;font:700 22px/1.2 var(--display);color:var(--mh)}.own2 p{margin:0 0 14px;font-size:15px;color:var(--soft)}
+.own2 label{display:block;margin-top:8px}label input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}label:has(input[type=radio]){position:relative;cursor:pointer}
+.own2 label span{display:block;padding:10px 14px;border:1px solid color-mix(in srgb,var(--m) 34%,transparent)}.own2 b{display:block;font-weight:600}.own2 small{font-size:14px;color:var(--soft)}.own2 input:checked+span{border-color:var(--mh);background:color-mix(in srgb,var(--m) 18%,transparent);box-shadow:inset 0 0 0 1px var(--mh)}
+input:focus-visible+span{outline:2px solid var(--m);outline-offset:3px}
+.card{padding:clamp(20px,3vw,34px);background:var(--p);color:var(--ink);color-scheme:light;border:1px solid var(--m);border-radius:3px;box-shadow:0 34px 60px -34px #000c;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.ch{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;padding-bottom:14px;border-bottom:1px solid color-mix(in srgb,var(--lab) 45%,transparent)}.ch h3{font-size:calc(var(--hs)*31px)}.ch span{color:var(--isoft)}
+.cs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.cs.three{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+.cs span{display:block;height:100%;padding:11px 14px;background:#ffffffb8;border:1px solid color-mix(in srgb,var(--lab) 50%,transparent)}.cs b{display:block;font:700 19px/1.25 var(--display)}.cs small{font-size:14px;line-height:1.35;color:var(--isoft);display:block}
+.cs input:checked+span,.days [aria-pressed=true]{border-color:var(--cp);box-shadow:inset 0 0 0 1px var(--cp);background:#fff!important}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:10px 2px 8px}.days button{flex:0 0 66px;min-height:74px;scroll-snap-align:start;border:1px solid color-mix(in srgb,var(--lab) 50%,transparent);background:#ffffffb8;color:var(--ink);font:500 14px/1.3 var(--body);border-radius:0;cursor:pointer;padding:6px 2px}.days b{display:block;font:700 24px/1.1 var(--display);font-variant-numeric:lining-nums}.days :disabled{opacity:.5;cursor:default;background:none;text-decoration:line-through}
+.fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card label:not(:has([type=radio])){font-weight:600}
+.card input:not([type=radio]),textarea{display:block;width:100%;margin-top:6px;min-height:48px;padding:11px 12px;font:400 16px/1.4 var(--body);color:var(--ink);background:#fff;border:1px solid color-mix(in srgb,var(--lab) 70%,transparent);border-radius:2px}textarea{resize:vertical}::placeholder{color:#666e;color:#676767}
+.sum{padding:13px 16px;background:var(--p2);overflow-wrap:anywhere}.err{margin:-10px 0;color:#a3122a;font-weight:600}.err:empty,.sum:empty{display:none}
+.res{padding:20px;background:var(--g);color:var(--txt);overflow-wrap:anywhere}.res h4{margin:0 0 10px;font:700 24px/1.2 var(--display);color:var(--mh)}.res p{margin:4px 0}.res p:last-child{margin-top:14px;color:var(--soft)}
+footer{background:var(--g2);padding:44px 0;border-top:1px solid color-mix(in srgb,var(--m) 30%,transparent)}.ft{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:20px 40px;align-items:center}.ft p{margin:0;font-size:15px;color:var(--soft)}
+.bar{display:none}
+@media(max-width:860px){nav a:not(.btn){display:none}.hg,.panel,.kg,.ft{grid-template-columns:minmax(0,1fr)}.hg{gap:26px;padding-block:32px 48px}.mw{order:-1;width:min(74vw,320px)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bar{position:fixed;inset:auto 0 0;z-index:30;display:flex;background:var(--g2);border-top:1px solid var(--m)}.bar a{flex:1;display:grid;place-items:center;min-height:54px;text-decoration:none;font-weight:600;color:var(--mh)}.bar .on{background:var(--m);color:var(--g2)}
+footer{padding-bottom:100px}.tot{bottom:64px}.sp.b{right:0}}
+@media(max-width:760px){.bg{grid-template-columns:repeat(2,minmax(0,1fr))}.bg div{padding:18px 14px}.bg div:nth-child(odd){border:0;padding-left:0}.bg div:nth-child(n+3){border-top:1px solid color-mix(in srgb,var(--m) 28%,transparent)}.secs{columns:1}.faq{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr);gap:0}.steps li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 16px;padding:18px;border-bottom-width:0}.steps li:last-child{border-bottom-width:1px}.steps span{grid-row:1/3}.steps h3{margin:0}.steps p{margin:3px 0 0}.ctas .btn{flex:1 1 100%}.fl{grid-template-columns:minmax(0,1fr)}.brand b{font-size:17px}nav .btn{padding:8px 14px}dl>div{grid-template-columns:minmax(0,1fr);gap:4px}.tot .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*,::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="m" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#F6DFA2"/><stop offset=".5" stop-color="#D9B05A"/><stop offset="1" stop-color="#9A7430"/></linearGradient>
+<radialGradient id="gl" cy=".4"><stop offset="0" stop-color="#6d2022"/><stop offset="1" stop-color="#1a1418"/></radialGradient>
+<g id="em"><path fill="#e0302f" d="M-92 24Q-92-6-70-12L-50-52Q-46-60-34-60H34Q46-60 50-52L70-12Q92-6 92 24V50H-92Z"/><path fill="#cfe4f2" d="M-56-14L-40-46Q-38-50-32-50H32Q38-50 40-46L56-14Z"/><path fill="#fff" fill-opacity=".6" d="M-30-50H-8L-26-14H-50Z"/><rect x="-40" y="6" width="80" height="22" rx="5" fill="#1a1418"/><path fill="none" stroke="url(#m)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M-34 13H34M-34 21H34"/><ellipse cx="-66" cy="14" rx="16" ry="11" fill="#F6DFA2"/><ellipse cx="66" cy="14" rx="16" ry="11" fill="#F6DFA2"/><rect x="-98" y="44" width="196" height="15" rx="7" fill="url(#m)"/><rect x="-86" y="58" width="32" height="24" rx="6" fill="#0b0b0d"/><rect x="54" y="58" width="32" height="24" rx="6" fill="#0b0b0d"/></g></defs></svg>
+<p class="tag">Unofficial design concept for All Things Automotive Repair. Not the official website.</p>
+<header class="top"><div class="wrap hd"><a class="brand" href="#top"><svg viewBox="-104 -104 208 208" aria-hidden="true"><use href="#em"/></svg><b>All Things Automotive Repair</b></a>
+<nav aria-label="Main"><a href="#menu">Services</a><a href="#know">Hours</a><a href="#questions">Questions</a><a class="btn gold" href="#message">Message</a></nav></div></header>
+<main id="top">
+<section class="hero"><div class="wrap hg"><div><h1>From a dead headlight <em>to a blown head gasket.</em></h1><p class="lede">Diagnostics and repair in Memphis, for the small jobs and the big ones.</p>
+<div class="ctas"><a class="btn gold" href="#menu">Ask for a time</a><a class="btn line" href="tel:+19014640668">Call (901) 464-0668</a></div>
+<p class="note">Memphis, TN</p></div>
+<div class="mw"><svg class="medal" viewBox="-130 -130 260 260" role="img" aria-label="Concept emblem for All Things Automotive Repair"><circle r="128" fill="url(#m)"/><circle r="124" fill="#100c0f"/><circle r="121" fill="none" stroke="url(#m)" stroke-width="1.2"/><circle r="94" fill="url(#gl)"/><circle r="94" fill="none" stroke="url(#m)" stroke-width="2.5"/><circle r="90" fill="none" stroke="#D9B05A" stroke-opacity=".5" stroke-width=".8" stroke-dasharray="1 4"/><use href="#em" transform="scale(.74)"/><path id="ta" d="M-102 0A102 102 0 0 1 102 0" fill="none"/><path id="tb" d="M-112.500 0A112.500 112.500 0 0 0 112.500 0" fill="none"/><text class="ring" font-size="9.5"><textPath href="#ta" startOffset="50%" text-anchor="middle">ALL THINGS AUTOMOTIVE REPAIR</textPath></text><text class="ring" font-size="12.0"><textPath href="#tb" startOffset="50%" text-anchor="middle">MEMPHIS, TN</textPath></text><path d="M-110 -5l5 5-5 5-5-5zM110 -5l5 5-5 5-5-5z" fill="#F6DFA2"/></svg><i class="sp a"></i><i class="sp b"></i><i class="sp d"></i></div></div></section>
+<div class="band"><div class="wrap bg"><div><b>4.8 stars</b><span>From 92 online reviews</span></div><div><b>Diagnostics</b><span>Know what is wrong first</span></div><div><b>Head gaskets</b><span>Yes, those too</span></div><div><b>Saturdays</b><span>8:30am to 5pm</span></div></div></div>
+<section class="paper" id="menu"><div class="wrap"><h2>What can the shop <em>look at?</em></h2>
+<p class="lede">Tap anything to add it to your message. Diagnostics, head gaskets and headlights are listed. The owner can add the rest and the prices.</p>
+<div class="secs"><section class="sec"><h3>Find it</h3><ul><li><button type="button" class="row pick" data-n="Diagnostics"  id="p0" aria-pressed="false"><span class="nm"><b>Diagnostics</b></span><span class="pr q">Quote</span><span class="pl" aria-hidden="true"></span></button></li></ul></section><section class="sec"><h3>Big jobs</h3><ul><li><button type="button" class="row pick" data-n="Head gasket"  id="p1" aria-pressed="false"><span class="nm"><b>Head gasket</b></span><span class="pr q">Quote</span><span class="pl" aria-hidden="true"></span></button></li><li><button type="button" class="row pick" data-n="Engine repair"  id="p2" aria-pressed="false"><span class="nm"><b>Engine repair</b></span><span class="pr q">Quote</span><span class="pl" aria-hidden="true"></span></button></li></ul></section><section class="sec"><h3>Small jobs</h3><ul><li><button type="button" class="row pick" data-n="Headlights"  id="p3" aria-pressed="false"><span class="nm"><b>Headlights</b></span><span class="pr q">Quote</span><span class="pl" aria-hidden="true"></span></button></li><li><button type="button" class="row pick" data-n="General repair"  id="p4" aria-pressed="false"><span class="nm"><b>General repair</b></span><span class="pr q">Quote</span><span class="pl" aria-hidden="true"></span></button></li></ul></section></div>
+<div class="tot" id="tot" role="status"><span id="tt">Nothing picked yet</span><a class="btn gold" href="#message">Add to message</a><button type="button" class="clr" id="clr" hidden>Clear</button></div>
+<div class="panel" id="know"><div><h2>Before you <em>come by</em></h2><p>The three things people look up first.</p></div><dl><div><dt>Hours</dt><dd><span class="hr"><span>Monday to Saturday</span> <span>8:30am to 5pm</span></span><span class="hr"><span>Sunday</span> <span>Closed</span></span></dd></div><div><dt>Area</dt><dd>Memphis, TN <i class="own">Street address to confirm</i></dd></div><div><dt>Phone</dt><dd><a href="tel:+19014640668">(901) 464-0668</a></dd></div></dl></div>
+</div></section>
+<section class="dark"><div class="wrap"><h2>From this page <em>to problem solved</em></h2>
+<ol class="steps"><li><span>I</span><h3>Say what it is doing</h3><p>Noises, lights, leaks and when it started.</p></li><li><span>II</span><h3>Choose a drop-off</h3><p>Pick a day and a part of the day.</p></li><li><span>III</span><h3>Get a price</h3><p>The shop checks the car and calls you.</p></li><li><span>IV</span><h3>Drive it home</h3><p>Work starts after you say yes.</p></li></ol></div></section>
+<section class="paper" id="questions"><div class="wrap"><h2>Good questions, <em>answered here</em></h2><div class="faq"><div class="qa"><h3>Do you do head gaskets?</h3><p>Yes.</p></div><div class="qa"><h3>Are you open Saturday?</h3><p>Yes, 8:30am to 5pm.</p></div><div class="qa"><h3>My check engine light is on. What now?</h3><p>Start with diagnostics. Send the car and what you noticed.</p></div><div class="qa"><h3>Where exactly are you?</h3><p><i class="own">The owner’s answer goes here</i></p></div></div></div></section>
+<section class="book" id="message"><div class="wrap kg"><div class="side"><h2>Send a message <em>or just call</em></h2>
+<p class="lede">Your picks come along with it. Add a day, a name and a way to reach you.</p><a class="big" href="tel:+19014640668">(901) 464-0668</a>
+<fieldset class="own2"><legend>For the owner: where should messages go?</legend><p>Customers won’t see this part. Pick one, and change it whenever you like.</p>
+<label><input type="radio" name="dest" id="d0" value="Email" checked><span><b>Email</b><small>Any inbox you already use</small></span></label><label><input type="radio" name="dest" id="d1" value="Text message" ><span><b>Text message</b><small>Straight to your phone</small></span></label><label><input type="radio" name="dest" id="d2" value="Email and text" ><span><b>Email and text</b><small>Both at once</small></span></label><label><input type="radio" name="dest" id="d3" value="Booking or order app" ><span><b>Booking or order app</b><small>The one you already have</small></span></label>
+</fieldset></div>
+<form class="card" id="f" novalidate><div class="ch"><h3>Your message</h3><span>To All Things Automotive Repair</span></div>
+<fieldset><legend>What is it about?</legend><div class="cs"><label><input type="radio" name="kind" id="k0" value="Something is wrong" checked><span><b>Something is wrong</b><small>Noise, light or leak</small></span></label><label><input type="radio" name="kind" id="k1" value="Known repair" ><span><b>Known repair</b><small>You know the job</small></span></label><label><input type="radio" name="kind" id="k2" value="Question" ><span><b>Question</b><small>Anything else</small></span></label></div></fieldset>
+<fieldset><legend>Which day?</legend><div class="days" id="days" data-cl="0"></div></fieldset>
+<fieldset><legend>What time suits you?</legend><div class="cs three"><label><input type="radio" name="time" id="t0" value="Morning"><span><b>Morning</b></span></label><label><input type="radio" name="time" id="t1" value="Midday"><span><b>Midday</b></span></label><label><input type="radio" name="time" id="t2" value="Afternoon"><span><b>Afternoon</b></span></label></div></fieldset>
+<div class="fl"><label for="nm">Name<input id="nm" autocomplete="name"></label><label for="ct">Phone or email<input id="ct"></label></div>
+<label for="ms">Anything to add?<textarea id="ms" rows="3" placeholder="Year, make, model, and what it is doing"></textarea></label>
+<div class="sum" id="sum" aria-live="polite"></div><p class="err" id="err" role="alert"></p>
+<button class="btn gold full">Preview this message</button>
+<div class="res" id="res" hidden tabindex="-1"></div></form></div></section>
+</main>
+<footer><div class="wrap ft"><div class="brand"><svg viewBox="-104 -104 208 208" aria-hidden="true"><use href="#em"/></svg><b>All Things Automotive Repair</b></div>
+<p>Unofficial design concept by T, made to show the owner what a website could look like. The shop hasn’t reviewed or approved it. The emblem is a drawing for this concept, and the shop’s own logo can take its place. Prices and details need the owner’s confirmation.</p></div></footer>
+<div class="bar"><a href="tel:+19014640668">Call</a><a href="#menu">Services</a><a class="on" href="#message">Message</a></div>
+<script>{
+const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)],picks=all('.pick'),days=$('days'),fields=['nm','ct','ms'];
+let day='';
+const val=n=>document.querySelector(`[name=${n}]:checked`)?.value||'';
+const chosen=()=>picks.filter(b=>b.getAttribute('aria-pressed')==='true');
+const money=n=>'$'+(Number.isInteger(n)?n:n.toFixed(2));
+const from=document.body.dataset.from||'';
+const hasPrice=picks.some(b=>b.dataset.p);
+function total(){const c=chosen(),s=Math.round(c.reduce((a,b)=>a+(+b.dataset.p||0),0)*100)/100;return !c.length?'':`${c.length} picked`+(hasPrice&&s?`, ${from}${money(s)}`:'')}
+function lines(){const c=chosen(),o=[val('kind')];if(c.length)o.push(c.map(b=>b.dataset.n).join(', ')+(hasPrice?` (${total()})`:''));const w=[day,val('time').toLowerCase()].filter(Boolean).join(', ');if(w)o.push(w);return o}
+function draw(){if($('tt')){$('tt').textContent=total()||'Nothing picked yet';$('clr').hidden=!chosen().length}$('sum').textContent=lines().join('. ')+'.';days?.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===day))}
+picks.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');changed()}));
+$('clr')?.addEventListener('click',()=>{picks.forEach(b=>b.setAttribute('aria-pressed',false));changed()});
+if(days){const off=days.dataset.cl.split(',').filter(Boolean).map(Number),now=new Date();
+for(let i=0;i<14;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),b=document.createElement('button'),n=document.createElement('b');b.type='button';b.dataset.d=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});b.setAttribute('aria-label',b.dataset.d);n.textContent=d.getDate();b.append(d.toLocaleDateString('en-US',{weekday:'short'}),n,d.toLocaleDateString('en-US',{month:'short'}));b.disabled=off.includes(d.getDay());b.addEventListener('click',()=>{day=day===b.dataset.d?'':b.dataset.d;changed()});days.append(b)}}
+const state=()=>({p:chosen().map(b=>b.dataset.n),day,k:val('kind'),t:val('time'),d:val('dest'),f:fields.map(i=>$(i).value)});
+function changed(){$('res').hidden=true;$('err').textContent='';draw();try{window.claude?.hot?.snapshot(state)}catch{}}
+document.addEventListener('input',changed);document.addEventListener('change',changed);
+$('f').addEventListener('submit',e=>{e.preventDefault();const miss=!$('nm').value.trim()?'nm':!$('ct').value.trim()?'ct':'';if(miss){$('err').textContent=miss==='nm'?'Add your name so the shop knows who is asking.':'Add a phone number or email so the shop can reply.';$(miss).focus();return}
+const r=$('res'),h=document.createElement('h4');h.textContent='Here is what the owner would get';r.replaceChildren(h,...[...lines(),`From ${$('nm').value.trim()}, ${$('ct').value.trim()}`,$('ms').value.trim(),`Delivered by: ${val('dest').toLowerCase()}. Demo only. Nothing was sent.`].filter(Boolean).map(t=>{const p=document.createElement('p');p.textContent=t;return p}));r.hidden=false;r.focus()});
+function start(s){if(s?.f){picks.forEach(b=>b.setAttribute('aria-pressed',(s.p||[]).includes(b.dataset.n)));if([...(days?.children||[])].some(b=>b.dataset.d===s.day&&!b.disabled))day=s.day;for(const[n,v]of[['kind',s.k],['time',s.t],['dest',s.d]])all(`[name=${n}]`).forEach(i=>{if(i.value===v)i.checked=true});fields.forEach((id,i)=>{$(id).value=s.f[i]||''})}draw()}
+draw();
+try{const h=window.claude?.hot;h?.ready?h.ready(start):start(h?.data)}catch{}
+}
+</script></body></html>
