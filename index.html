@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0c1829">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-90 -90 180 180'%3E%3Cpath d='M80,0 L40,69.28 L-40,69.28 L-80,0 L-40,-69.28 L40,-69.28 Z' fill='%230c1829'/%3E%3Cpath d='M38,0 L19,32.9 L-19,32.9 L-38,0 L-19,-32.9 L19,-32.9 Z' fill='%23d4af5f'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=3">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -84,7 +84,7 @@
 <p class="me">I'm Timothy Britt. I build websites and set up domains and business email for small businesses, working from Antioch, California.</p></div>
 <form id="msg" novalidate>
 <label>Your name<input name="name" autocomplete="name"></label>
-<label>What you need<select name="need"><option>A website</option><option>A domain</option><option>Email setup</option><option>All three</option><option>A care plan</option><option>Something else</option></select></label>
+<fieldset class="picks"><legend>What you need <span>(check all that apply)</span></legend><label><input type="checkbox" name="need" value="A website">A website</label><label><input type="checkbox" name="need" value="A domain">A domain</label><label><input type="checkbox" name="need" value="Email setup">Email setup</label><label><input type="checkbox" name="need" value="A care plan">A care plan</label><label><input type="checkbox" name="need" value="Something else">Something else</label></fieldset>
 <label>A few details<textarea name="message"></textarea></label>
 <button class="btn gold" type="submit">Open in my email app</button>
 <p class="note">This opens a ready-written message in your own email app. It is sent only when you press send there.</p>
@@ -103,7 +103,8 @@ document.addEventListener('keydown',function(e){var m=document.querySelector('.m
 
 f.addEventListener('submit',function(ev){ev.preventDefault();s.className='status';
 var m=e.message.value.trim();if(!m){s.textContent='Add a few details first, so I know what you need.';e.message.focus();return}
-var subject='Website enquiry: '+e.need.value,body=m+'\n\n'+e.name.value.trim();
+var need=[].map.call(f.querySelectorAll('[name=need]:checked'),function(c){return c.value});
+var subject='Website enquiry'+(need.length?': '+need.join(', '):''),body=(need.length?'What I need:\n- '+need.join('\n- ')+'\n\n':'')+m+'\n\n'+e.name.value.trim();
 var to=document.getElementById('email-link').getAttribute('href');
 location.href=to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 s.className='status ok';s.textContent='If your email app did not open, write to tbinc36@gmail.com instead.';});})();
